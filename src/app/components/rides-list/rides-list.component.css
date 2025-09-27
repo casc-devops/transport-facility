@@ -1,0 +1,32 @@
+div {
+  margin-bottom: 20px;
+}
+
+label {
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+select {
+  padding: 5px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+}
+
+.ride-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.ride-card {
+  background: white;
+  padding: 15px;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  width: 250px;
+}
+
+.ride-card p {
+  margin: 5px 0;
+}

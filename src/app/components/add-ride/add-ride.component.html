@@ -1,0 +1,36 @@
+<form [formGroup]="rideForm" (ngSubmit)="onSubmit()">
+  <h2>Add New Ride</h2>
+  <div>
+    <label>Employee ID:</label>
+    <input type="text" formControlName="employeeId" required>
+  </div>
+  <div>
+    <label>Vehicle Type:</label>
+    <select formControlName="vehicleType" required>
+      <option value="" disabled>Select Vehicle Type</option>
+      <option value="Bike">Bike</option>
+      <option value="Car">Car</option>
+    </select>
+  </div>
+  <div>
+    <label>Vehicle No:</label>
+    <input type="text" formControlName="vehicleNo" required>
+  </div>
+  <div>
+    <label>Vacant Seats:</label>
+    <input type="number" formControlName="vacantSeats" min="0" required>
+  </div>
+  <div>
+    <label>Time:</label>
+    <input type="datetime-local" formControlName="time" required>
+  </div>
+  <div>
+    <label>Pick-up Point:</label>
+    <input type="text" formControlName="pickupPoint" required>
+  </div>
+  <div>
+    <label>Destination:</label>
+    <input type="text" formControlName="destination" required>
+  </div>
+  <button type="submit" [disabled]="rideForm.invalid">Add Ride</button>
+</form>

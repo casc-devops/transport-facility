@@ -1,0 +1,75 @@
+.card {
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.card h2 {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.controls label {
+  font-size: 20px;
+  font-weight: 600;
+  margin-top: 10px;
+  display: block;
+}
+
+.controls input,
+.controls select {
+  font-size: 18px;
+  padding: 8px 10px;
+  margin-bottom: 15px;
+  width: 100%;
+  max-width: 400px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.buttons button {
+  font-size: 18px;
+  padding: 10px 20px;
+  margin-right: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.buttons button.muted {
+  background-color: #f0f0f0;
+  border: 1px solid #ccc;
+}
+
+.buttons button:not(.muted) {
+  background-color: #007bff;
+  color: white;
+  border: none;
+}
+
+.rides .ride-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 10px;
+  border-bottom: 1px solid #ddd;
+  font-size: 18px;
+}
+
+.rides .actions button {
+  font-size: 16px;
+  padding: 8px 16px;
+  border-radius: 5px;
+}
+
+.empty {
+  font-size: 18px;
+  font-style: italic;
+  color: #555;
+}
+
+.msg {
+  font-size: 18px;
+  font-weight: 500;
+  margin-top: 15px;
+  color: green;
+}

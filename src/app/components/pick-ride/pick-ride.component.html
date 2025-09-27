@@ -1,0 +1,42 @@
+<div class="card">
+  <h2>Pick Ride</h2>
+
+  <div class="controls">
+    <label>Vehicle Type:</label>
+    <select formControlName="vehicleType" (change)="applyFilters()">
+      <option *ngFor="let v of vehicleTypes" [value]="v">{{v}}</option>
+    </select>
+
+    <label>Match Time (only +/- 60 minutes):</label>
+    <input type="datetime-local" formControlName="time" (change)="applyFilters()" />
+
+    <label>Your Employee ID:</label>
+    <input type="text" formControlName="currentEmployeeId" />
+
+    <div class="buttons">
+      <button (click)="applyFilters()">Apply</button>
+      <button (click)="clearFilters()" class="muted">Clear</button>
+    </div>
+  </div>
+
+  <div *ngIf="rides.length === 0" class="empty">No rides found</div>
+
+  <ul class="rides">
+    <li *ngFor="let r of rides">
+      <div class="ride-row">
+        <div>
+          <strong>{{r.vehicleType}} - {{r.vehicleNo}}</strong>
+          &nbsp;<small>({{r.vacantSeats}} seats)</small><br/>
+          <small>Time: {{ r.time | date:'medium' }}</small><br/>
+          <small>From: {{r.pickup}} → To: {{r.destination}}</small><br/>
+          <small>Creator: {{r.employeeId}}</small>
+        </div>
+        <div class="actions">
+          <button (click)="book(r)" [disabled]="r.vacantSeats <= 0">Book</button>
+        </div>
+      </div>
+    </li>
+  </ul>
+
+  <p class="msg">{{message}}</p>
+</div>

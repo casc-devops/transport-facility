@@ -1,0 +1,20 @@
+<div>
+  <h2>Available Rides</h2>
+  <label>Filter by Vehicle Type:</label>
+  <select (change)="filterByVehicleType($event)">
+    <option value="">All</option>
+    <option value="Bike">Bike</option>
+    <option value="Car">Car</option>
+  </select>
+</div>
+<div class="ride-list">
+  <div *ngFor="let ride of rides" class="ride-card">
+    <p><strong>Employee ID:</strong> {{ ride.employeeId }}</p>
+    <p><strong>Vehicle:</strong> {{ ride.vehicleType }} ({{ ride.vehicleNo }})</p>
+    <p><strong>Vacant Seats:</strong> {{ ride.vacantSeats }}</p>
+    <p><strong>Time:</strong> {{ ride.time | date:'short' }}</p>
+    <p><strong>Pick-up:</strong> {{ ride.pickupPoint }}</p>
+    <p><strong>Destination:</strong> {{ ride.destination }}</p>
+    <app-book-ride [rideId]="ride.id"></app-book-ride>
+  </div>
+</div>
